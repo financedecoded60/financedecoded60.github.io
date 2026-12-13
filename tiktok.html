@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok authorization · Finance Decoded</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root { --bg:#0B1426; --card:#13213D; --fg:#E5E7EB; --muted:#94A3B8; --gold:#FBBF24; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif; line-height:1.65; }
+  main { max-width:720px; margin:0 auto; padding:48px 16px; }
+  a { color:var(--gold); }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  h2 { font-size:1.15rem; color:var(--gold); margin:32px 0 8px; }
+  .muted { color:var(--muted); }
+  .back { display:inline-block; margin-bottom:24px; color:var(--muted); text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TikTok authorization</h1>
+  <p id="msg" class="muted">Reading the response from TikTok…</p>
+  <p><code id="code" style="word-break:break-all"></code></p>
+  <button id="copy" style="display:none;padding:12px 20px;font-size:1rem;font-weight:700;border:0;border-radius:8px;background:#FBBF24;color:#0B1426;cursor:pointer">Copy code</button>
+  <p class="muted">After copying, go back to the Terminal on your Mac. Do not share this code with anyone.</p>
+</main>
+<script>
+const q = new URLSearchParams(location.search);
+const code = q.get("code"), err = q.get("error_description") || q.get("error");
+const msg = document.getElementById("msg");
+if (code) {
+  document.getElementById("code").textContent = code;
+  msg.textContent = "TikTok authorized Uploader. Copy this code:";
+  const b = document.getElementById("copy"); b.style.display = "inline-block";
+  b.onclick = () => navigator.clipboard.writeText(code).then(() => { b.textContent = "Copied ✓"; });
+} else {
+  msg.textContent = err ? "TikTok returned an error: " + err : "No authorization code found in this link.";
+}
+</script>
+</body>
+</html>
